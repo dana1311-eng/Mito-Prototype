@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mito Pricing Dashboard Prototype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body class="bg-slate-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      function MitoPricingDashboardPrototype() {
+        const rows = [
+          {
+            id: 11,
+            description: "IGNORE - UNIT COUNT - WOOD FRAMED UNITS (INCLUDES LOWER UNITS)",
+            height: "",
+            a: 57,
+            unit: "EA",
+            b: 1.0,
+            c: 57,
+            d: null,
+            materialTotal: 0,
+            taxTotal: 0,
+            laborRate: 75.0,
+            laborTotal: 4275.0,
+            generalOH: 0,
+            netMargin: 0,
+            subtotal: 4275.0,
+            status: "Ignored",
+          },
+          {
+            id: 44,
+            description: 'BETWEEN WOOD-FRAMED FLOORS1 (UNITS) - 6" UNFACED FIBERGLASS PINNED ASSUMED R-19',
+            height: "UP TO 10'-0\" H",
+            a: 31131,
+            unit: "SF",
+            b: 1.0,
+            c: 31131,
+            d: 0.43,
+            materialTotal: 13386.33,
+            taxTotal: 0,
+            laborRate: 0.13,
+            laborTotal: 4047.03,
+            generalOH: 4685.22,
+            netMargin: 0,
+            subtotal: 22118.58,
+            status: "Ready",
+          },
+          {
+            id: 100,
+            description: 'BETWEEN WOOD-FRAMED FLOORS1a (UNITS) - 6" UNFACED FIBERGLASS PINNED ASSUMED R-19',
+            height: "UP TO 11'-0\" H",
+            a: 772,
+            unit: "SF",
+            b: 1.0,
+            c: 772,
+            d: 0.43,
+            materialTotal: 331.96,
+            taxTotal: 0,
+            laborRate: 0.14,
+            laborTotal: 108.08,
+            generalOH: 116.19,
+            netMargin: 0,
+            subtotal: 556.23,
+            status: "Review",
+          },
+          {
+            id: 80,
+            description: 'BETWEEN WOOD-FRAMED FLOORS3a (AMENITIES) - 6" UNFACED FIBERGLASS PINNED ASSUMED R-19',
+            height: "UP TO 11'-0\" H",
+            a: 2867,
+            unit: "SF",
+            b: 1.0,
+            c: 2867,
+            d: 0.43,
+            materialTotal: 1232.81,
+            taxTotal: 0,
+            laborRate: 0.14,
+            laborTotal: 401.38,
+            generalOH: 431.48,
+            netMargin: 0,
+            subtotal: 2065.67,
+            status: "Ready",
+          },
+          {
+            id: 45,
+            description: 'CORRIDOR WALL S1 (2x4) - "FILLED" ASSUMED 3-1/2" UNFACED FIBERGLASS ASSUMED R-11',
+            height: "8'-6\"",
+            a: 1494,
+            unit: "SF",
+            b: 0.75,
+            c: 1121,
+            d: 0.278,
+            materialTotal: 311.5,
+            taxTotal: 0,
+            laborRate: 0.1,
+            laborTotal: 112.05,
+            generalOH: 109.02,
+            netMargin: 0,
+            subtotal: 532.57,
+            status: "Ready",
+          },
+        ];
+
+        const totals = rows.reduce(
+          (acc, row) => {
+            acc.material += Number(row.materialTotal || 0);
+            acc.tax += Number(row.taxTotal || 0);
+            acc.labor += Number(row.laborTotal || 0);
+            acc.oh += Number(row.generalOH || 0);
+            acc.margin += Number(row.netMargin || 0);
+            acc.subtotal += Number(row.subtotal || 0);
+            return acc;
+          },
+          { material: 0, tax: 0, labor: 0, oh: 0, margin: 0, subtotal: 0 }
+        );
+
+        const fmtMoney = (n) =>
+          n === "" || n === null || n === undefined
+            ? "-"
+            : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(n));
+
+        const fmtNum = (n) =>
+          n === "" || n === null || n === undefined ? "-" : new Intl.NumberFormat("en-US").format(Number(n));
+
+        const statusClasses = {
+          Ready: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+          Review: "bg-amber-50 text-amber-700 border border-amber-200",
+          Ignored: "bg-slate-100 text-slate-600 border border-slate-200",
+        };
+
+        return (
+          <div className="min-h-screen bg-slate-50 text-slate-900 p-6">
+            <div className="max-w-7xl mx-auto space-y-6">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="text-sm text-slate-500 font-medium">Mito Insulation · Prototype</div>
+                  <h1 className="text-3xl font-semibold tracking-tight">Job Pricing Workspace</h1>
+                  <p className="text-slate-600 mt-2 max-w-3xl">
+                    Spreadsheet-style dashboard view for a single job. Designed to preserve the client's familiar
+                    pricing structure while making each condition traceable, editable, and automatically calculated.
+                  </p>
+                </div>
+                <div className="bg-white rounded-2xl shadow-sm border border-slate-200 px-4 py-3 min-w-[250px]">
+                  <div className="text-xs uppercase tracking-wide text-slate-500">Job Summary</div>
+                  <div className="mt-2 text-sm space-y-1">
+                    <div>
+                      <span className="text-slate-500">Job:</span> Lawton Road Apts
+                    </div>
+                    <div>
+                      <span className="text-slate-500">Category:</span> Garden Homes
+                    </div>
+                    <div>
+                      <span className="text-slate-500">Customer:</span> A.R. Building
+                    </div>
+                    <div>
+                      <span className="text-slate-500">Units:</span> 100
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
+                <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                  <div className="text-sm text-slate-500">Rows Loaded</div>
+                  <div className="text-2xl font-semibold mt-1">{rows.length}</div>
+                </div>
+                <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                  <div className="text-sm text-slate-500">Material Total</div>
+                  <div className="text-2xl font-semibold mt-1">{fmtMoney(totals.material)}</div>
+                </div>
+                <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                  <div className="text-sm text-slate-500">Tax Total</div>
+                  <div className="text-2xl font-semibold mt-1">{fmtMoney(totals.tax)}</div>
+                </div>
+                <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                  <div className="text-sm text-slate-500">Labor Total</div>
+                  <div className="text-2xl font-semibold mt-1">{fmtMoney(totals.labor)}</div>
+                </div>
+                <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                  <div className="text-sm text-slate-500">General OH</div>
+                  <div className="text-2xl font-semibold mt-1">{fmtMoney(totals.oh)}</div>
+                </div>
+                <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                  <div className="text-sm text-slate-500">Current Subtotal</div>
+                  <div className="text-2xl font-semibold mt-1">{fmtMoney(totals.subtotal)}</div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap gap-3 items-center justify-between">
+                  <div>
+                    <h2 className="font-semibold">Inventory Items Matrix</h2>
+                    <p className="text-sm text-slate-500">
+                      Replicates the client's pricing spreadsheet inside the dashboard.
+                    </p>
+                  </div>
+                  <div className="flex gap-2 text-sm">
+                    <button className="px-3 py-2 rounded-xl bg-slate-900 text-white">Save Changes</button>
+                    <button className="px-3 py-2 rounded-xl border border-slate-300 bg-white">Export Excel View</button>
+                    <button className="px-3 py-2 rounded-xl border border-slate-300 bg-white">Send to Proposal</button>
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="min-w-[1750px] w-full text-sm">
+                    <thead className="bg-slate-100 text-slate-700">
+                      <tr>
+                        {[
+                          "Status",
+                          "Cond. ID",
+                          "Inventory Items",
+                          "Height / Install",
+                          "A (Qty)",
+                          "Unit",
+                          "B (x %)",
+                          "C (Total SF)",
+                          "D (Material Cost)",
+                          "Material Total",
+                          "Tax Total",
+                          "Labor",
+                          "Labor Total",
+                          "General OH",
+                          "Net Margin",
+                          "Subtotal",
+                        ].map((h) => (
+                          <th
+                            key={h}
+                            className={`px-3 py-3 text-left font-semibold border-b border-slate-200 whitespace-nowrap ${
+                              h === "Labor" || h === "Net Margin" ? "bg-amber-50" : ""
+                            }`}
+                          >
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((row) => (
+                        <tr key={row.id} className="border-b border-slate-100 hover:bg-slate-50">
+                          <td className="px-3 py-3 align-top">
+                            <span className={`inline-flex px-2.5 py-1 rounded-full text-xs font-medium ${statusClasses[row.status]}`}>
+                              {row.status}
+                            </span>
+                          </td>
+                          <td className="px-3 py-3 align-top font-medium">{row.id}</td>
+                          <td className="px-3 py-3 align-top min-w-[420px]">
+                            <div className="font-medium leading-5">{row.description}</div>
+                            <div className="text-xs text-slate-500 mt-1">
+                              Condition-level breakdown remains visible for estimator review.
+                            </div>
+                          </td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap">
+                            <input defaultValue={row.height} className="w-32 rounded-lg border border-slate-300 px-2 py-1.5 bg-white" />
+                          </td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap">
+                            <input defaultValue={row.a} className="w-24 rounded-lg border border-slate-300 px-2 py-1.5 bg-white text-right" />
+                          </td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap">{row.unit}</td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap">
+                            <input defaultValue={row.b} className="w-20 rounded-lg border border-slate-300 px-2 py-1.5 bg-white text-right" />
+                          </td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap font-medium">{fmtNum(row.c)}</td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap">
+                            <input
+                              defaultValue={row.d ?? ""}
+                              className="w-24 rounded-lg border border-slate-300 px-2 py-1.5 bg-white text-right"
+                            />
+                          </td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap">{fmtMoney(row.materialTotal)}</td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap">
+                            <input defaultValue={row.taxTotal} className="w-24 rounded-lg border border-slate-300 px-2 py-1.5 bg-white text-right" />
+                          </td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap bg-amber-50/60">
+                            <input
+                              defaultValue={row.laborRate}
+                              className="w-24 rounded-lg border border-amber-300 px-2 py-1.5 bg-white text-right"
+                            />
+                            <div className="text-[11px] text-amber-700 mt-1">Logic to be defined</div>
+                          </td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap">{fmtMoney(row.laborTotal)}</td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap">{fmtMoney(row.generalOH)}</td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap bg-amber-50/60">
+                            <input
+                              defaultValue={row.netMargin}
+                              className="w-24 rounded-lg border border-amber-300 px-2 py-1.5 bg-white text-right"
+                            />
+                            <div className="text-[11px] text-amber-700 mt-1">Definition pending</div>
+                          </td>
+                          <td className="px-3 py-3 align-top whitespace-nowrap font-semibold">{fmtMoney(row.subtotal)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                  <h3 className="font-semibold">Column Logic Captured in the Prototype</h3>
+                  <ul className="mt-3 space-y-2 text-sm text-slate-600 list-disc pl-5">
+                    <li>A = Quantities from Takeoff.</li>
+                    <li>B = Percentage factor (x %).</li>
+                    <li>C = Total SF, calculated as A x B.</li>
+                    <li>D = Material Cost, manually entered field.</li>
+                    <li>Material Total = C x D.</li>
+                    <li>Tax Total = manually entered for now.</li>
+                    <li>Labor = editable field for now; logic must be managed per case.</li>
+                    <li>Labor Total = Total SF x Labor.</li>
+                    <li>General OH = Material OH x 0.35.</li>
+                    <li>Net Margin = field that still needs definition.</li>
+                    <li>Subtotal = Material Total + Tax Total + Labor Total + General OH + Net Margin.</li>
+                  </ul>
+                </div>
+                <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                  <h3 className="font-semibold">Why this view matters</h3>
+                  <ul className="mt-3 space-y-2 text-sm text-slate-600 list-disc pl-5">
+                    <li>Keeps the spreadsheet structure the client already trusts.</li>
+                    <li>Reduces black-box concerns by exposing the condition-level pricing logic.</li>
+                    <li>Makes Labor and Net Margin visible as special fields requiring defined logic.</li>
+                    <li>Creates a direct bridge from pricing rows to proposal lines and clarifications.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<MitoPricingDashboardPrototype />);
+    </script>
+  </body>
+</html>
